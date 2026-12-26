@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEDEAL - Offerte Gaming</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b0b12;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #11111b;
+    border-bottom: 1px solid #29293a;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #a855f7;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #a855f7;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: radial-gradient(circle, #351052, #0b0b12 70%);
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #b65cff;
+}
+
+.hero p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.search {
+    width: 90%;
+    max-width: 470px;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #171722;
+    color: white;
+    font-size: 15px;
+}
+
+.section {
+    padding: 45px 8%;
+}
+
+.section h2 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+select, button {
+    background: #191925;
+    border: 1px solid #39394d;
+    color: white;
+    padding: 11px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #8b35d1;
+}
+
+.status {
+    color: #aaa;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 23px;
+}
+
+.game {
+    background: #151520;
+    border: 1px solid #29293a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.2s;
+    position: relative;
+}
+
+.game:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+}
+
+.game img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    background: #222;
+}
+
+.discount {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #7c2dba;
+    padding: 8px 11px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.game-info {
+    padding: 18px;
+}
+
+.game-info h3 {
+    margin-bottom: 10px;
+    min-height: 38px;
+}
+
+.store {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.old-price {
+    color: #888;
+    text-decoration: line-through;
+    font-size: 14px;
+}
+
+.price {
+    color: #c084fc;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 7px 0 16px;
+}
+
+.game a {
+    display: block;
+    text-align: center;
+    background: #8b35d1;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.game a:hover {
+    background: #a855f7;
+}
+
+.empty {
+    color: #aaa;
+    display: none;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #29293a;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer a {
+    color: #b65cff;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GAMEDEAL</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#offerte">Offerte</a>
+        <a href="#giochi">Giochi</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Il gaming, al <span>prezzo giusto.</span></h1>
+    <p>Confronta i prezzi e trova le offerte migliori.</p>
+
+    <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="Cerca un videogioco..."
+        oninput="filtraGiochi()"
+    >
+</section>
+
+<section class="section" id="offerte">
+
+    <h2>🔥 Le migliori offerte PC</h2>
+
+    <div class="toolbar">
+
+        <select id="storeFilter" onchange="filtraGiochi()">
+            <option value="Tutti">Tutti i negozi</option>
+        </select>
+
+        <select id="sortFilter" onchange="filtraGiochi()">
+            <option value="price">Prezzo più basso</option>
+            <option value="discount">Sconto maggiore</option>
+        </select>
+
+        <button onclick="caricaOfferte()">↻ Aggiorna</button>
+
+    </div>
+
+    <p class="status" id="status">Caricamento offerte...</p>
+
+    <div class="games" id="giochi"></div>
+
+    <p class="empty" id="empty">Nessun gioco trovato.</p>
+
+</section>
+
+<footer>
+    © 2026 GAMEDEAL
+    <br>
+    Prezzi convertiti indicativamente da USD a EUR.
+    <br>
+    Dati forniti da
+    <a href="https://www.cheapshark.com/" target="_blank">CheapShark</a>.
+</footer>
+
+<script>
+const API = "https://www.cheapshark.com/api/1.0";
+const CAMBIO_API = "https://api.frankfurter.app/latest?from=USD&to=EUR";
+
+let tutteLeOfferte = [];
+let negozi = {};
+let cambioEuro = null;
+
+async function caricaOfferte() {
+    const status = document.getElementById("status");
+    const contenitore = document.getElementById("giochi");
+
+    status.textContent = "Caricamento offerte...";
+    contenitore.innerHTML = "";
+
+    try {
+        const [rispostaOfferte, rispostaNegozi] = await Promise.all([
+            fetch(`${API}/deals?onSale=1&pageSize=60&sortBy=Savings&desc=1`),
+            fetch(`${API}/stores`)
+        ]);
+
+        if (!rispostaOfferte.ok || !rispostaNegozi.ok) {
+            throw new Error("CheapShark non risponde");
+        }
+
+        tutteLeOfferte = await rispostaOfferte.json();
+        const listaNegozi = await rispostaNegozi.json();
+
+        negozi = {};
+
+        listaNegozi.forEach(negozio => {
+            negozi[negozio.storeID] = negozio.storeName;
+        });
+
+        // Il cambio valuta viene caricato separatamente.
+        cambioEuro = null;
+
+        try {
+            const rispostaCambio = await fetch(CAMBIO_API);
+
+            if (rispostaCambio.ok) {
+                const datiCambio = await rispostaCambio.json();
+                cambioEuro = datiCambio.rates.EUR;
+            }
+        } catch (errore) {
+            console.log("Cambio valuta non disponibile.");
+        }
+
+        creaFiltroNegozi();
+        filtraGiochi();
+
+        status.textContent = cambioEuro
+            ? `Trovate ${tutteLeOfferte.length} offerte. Prezzi convertiti indicativamente in euro.`
+            : `Trovate ${tutteLeOfferte.length} offerte. Prezzi in dollari: cambio non disponibile.`;
+
+    } catch (errore) {
+        status.textContent =
+            "Errore nel caricamento delle offerte. Riprova tra poco.";
+
+        console.error(errore);
+    }
+}
+
+function creaFiltroNegozi() {
+    const filtro = document.getElementById("storeFilter");
+    const selezione = filtro.value;
+
+    filtro.innerHTML =
+        '<option value="Tutti">Tutti i negozi</option>';
+
+    const negoziPresenti = [...new Set(
+        tutteLeOfferte.map(offerta => offerta.storeID)
+    )];
+
+    negoziPresenti.forEach(id => {
+        const opzione = document.createElement("option");
+        opzione.value = id;
+        opzione.textContent = negozi[id] || "Negozio";
+        filtro.appendChild(opzione);
+    });
+
+    filtro.value = selezione;
+}
+
+function filtraGiochi() {
+    const ricerca =
+        document.getElementById("search").value.toLowerCase();
+
+    const negozioScelto =
+        document.getElementById("storeFilter").value;
+
+    const ordinamento =
+        document.getElementById("sortFilter").value;
+
+    let risultati = tutteLeOfferte.filter(offerta => {
+        return offerta.title.toLowerCase().includes(ricerca) &&
+            (negozioScelto === "Tutti" ||
+            offerta.storeID === negozioScelto);
+    });
+
+    const giochiUnici = new Map();
+
+    risultati.forEach(offerta => {
+        const chiave = offerta.title.toLowerCase();
+
+        if (!giochiUnici.has(chiave) ||
+            Number(offerta.salePrice) <
+            Number(giochiUnici.get(chiave).salePrice)) {
+            giochiUnici.set(chiave, offerta);
+        }
+    });
+
+    risultati = [...giochiUnici.values()];
+
+    if (ordinamento === "price") {
+        risultati.sort((a, b) =>
+            Number(a.salePrice) - Number(b.salePrice)
+        );
+    } else {
+        risultati.sort((a, b) =>
+            Number(b.savings) - Number(a.savings)
+        );
+    }
+
+    mostraGiochi(risultati);
+}
+
+function mostraGiochi(offerte) {
+    const contenitore = document.getElementById("giochi");
+    const messaggio = document.getElementById("empty");
+
+    contenitore.innerHTML = "";
+
+    messaggio.style.display =
+        offerte.length === 0 ? "block" : "none";
+
+    offerte.forEach(offerta => {
+        const prezzoUSD = Number(offerta.salePrice);
+        const originaleUSD = Number(offerta.normalPrice);
+        const sconto = Math.round(Number(offerta.savings));
+
+        if (!Number.isFinite(prezzoUSD) ||
+            !Number.isFinite(originaleUSD)) return;
+
+        const prezzo = cambioEuro
+            ? prezzoUSD * cambioEuro
+            : prezzoUSD;
+
+        const originale = cambioEuro
+            ? originaleUSD * cambioEuro
+            : originaleUSD;
+
+        const simbolo = cambioEuro ? "€" : "$";
+
+        const scheda = document.createElement("article");
+        scheda.className = "game";
+
+        const scontoBox = document.createElement("div");
+        scontoBox.className = "discount";
+        scontoBox.textContent = `-${sconto}%`;
+
+        const immagine = document.createElement("img");
+        immagine.src = offerta.thumb || "";
+        immagine.alt = offerta.title;
+        immagine.loading = "lazy";
+
+        const info = document.createElement("div");
+        info.className = "game-info";
+
+        const titolo = document.createElement("h3");
+        titolo.textContent = offerta.title;
+
+        const negozio = document.createElement("div");
+        negozio.className = "store";
+        negozio.textContent =
+            negozi[offerta.storeID] || "Negozio digitale";
+
+        const vecchioPrezzo = document.createElement("div");
+        vecchioPrezzo.className = "old-price";
+        vecchioPrezzo.textContent =
+            `${simbolo}${originale.toFixed(2)}`;
+
+        const prezzoAttuale = document.createElement("div");
+        prezzoAttuale.className = "price";
+        prezzoAttuale.textContent =
+            `${simbolo}${prezzo.toFixed(2)}`;
+
+        const link = document.createElement("a");
+
+const nomeNegozio = negozi[offerta.storeID] || "negozio";
+
+link.href =
+    `https://www.google.com/search?q=${encodeURIComponent(
+        offerta.title + " " + nomeNegozio + " acquista"
+    )}`;
+
+link.target = "_blank";
+link.rel = "noopener noreferrer";
+link.textContent = "Cerca nel negozio";
+
+if (offerta.steamAppID) {
+    const steamLink = document.createElement("a");
+
+    steamLink.href =
+        `https://store.steampowered.com/app/${offerta.steamAppID}/`;
+
+    steamLink.target = "_blank";
+    steamLink.rel = "noopener noreferrer";
+    steamLink.textContent = "Vedi su Steam";
+
+    info.appendChild(steamLink);
+}
+
+        info.append(titolo, negozio, vecchioPrezzo, prezzoAttuale, link);
+        scheda.append(scontoBox, immagine, info);
+        contenitore.appendChild(scheda);
+    });
+}
+
+caricaOfferte();
+</script>
+
+</body>
+</html>
